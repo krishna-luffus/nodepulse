@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit and integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke test CLI check and SLA report
+        run: |
+          PYTHONPATH=src python3 -m nodepulse.cli --db /tmp/ci-telemetry.db check --dns localhost --json
+          PYTHONPATH=src python3 -m nodepulse.cli --db /tmp/ci-telemetry.db report

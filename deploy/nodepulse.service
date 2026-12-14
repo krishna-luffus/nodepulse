@@ -1,0 +1,10 @@
+[Unit]
+Description=nodepulse host and network telemetry check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bash /opt/nodepulse/scripts/health_check.sh --tcp 127.0.0.1:22 --dns localhost
+StandardOutput=journal
+StandardError=journal

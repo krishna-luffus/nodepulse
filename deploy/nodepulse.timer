@@ -1,0 +1,10 @@
+[Unit]
+Description=Run nodepulse health check every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Unit=nodepulse.service
+
+[Install]
+WantedBy=timers.target
