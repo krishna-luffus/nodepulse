@@ -25,8 +25,3 @@ PYTHONPATH=src python3 -m nodepulse.cli --db ./data/telemetry.db alerts --limit 
 # Run the test suite
 python3 -m unittest discover -s tests -v
 ```
-
-## No-AI Interview Drills (Complete Before Putting on Resume)
-1. Close all AI tools and write a SQL query on `telemetry.db` using `JOIN` + `GROUP BY` + `SUM(CASE WHEN ...)` to calculate uptime % per target.
-2. Recreate `check_tcp_port(host, port)` from memory using `socket.create_connection` and `time.perf_counter()`.
-3. Explain why `nodepulse` returns exit codes `0`/`1`/`2` and how `nodepulse.timer` triggers `nodepulse.service` on Linux.
